@@ -1,4 +1,4 @@
-import { handleError } from "~/lib/error-response";
+import { handleError } from "~/mocks/lib/error-response";
 import { parseMovieId } from "~/lib/parse-movie-id";
 import { MOCK_ID } from "~/mocks/data/movie-details";
 import {

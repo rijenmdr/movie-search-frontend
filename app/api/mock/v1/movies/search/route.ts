@@ -1,5 +1,5 @@
 import { searchMovies } from "~/mocks/data/search-movies";
-import { handleError } from "~/lib/error-response";
+import { handleError } from "~/mocks/lib/error-response";
 import { MAX_PAGE, PAGE_SIZE } from "~/constants/generic";
 
 export async function GET(request: Request): Promise<Response> {
