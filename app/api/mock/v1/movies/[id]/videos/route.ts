@@ -12,15 +12,15 @@ export async function GET(
 ): Promise<Response> {
   const id = parseMovieId((await params).id);
   if (id === null) {
-    return handleError(400, "Invalid request", "The 'id' must be a positive whole number.");
+    return handleError(400, "The 'id' must be a positive whole number.");
   }
 
   if (id === MOCK_ID.errorVideos) {
-    return handleError(503, "Service unavailable", "The mock video service is unavailable.");
+    return handleError(503, "The mock video service is unavailable.");
   }
 
   if (!getMockMovieDetails(id)) {
-    return handleError(404, "Not found", `Movie ${id} was not found.`);
+    return handleError(404, `Movie ${id} was not found.`);
   }
 
   return Response.json(getMockMovieVideos(id));

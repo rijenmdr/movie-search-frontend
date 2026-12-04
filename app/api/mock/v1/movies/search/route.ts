@@ -7,7 +7,7 @@ export async function GET(request: Request): Promise<Response> {
   const query = searchParams.get("query")?.trim() ?? "";
 
   if (!query) {
-    return handleError(400, "Invalid request", "The 'query' parameter is required.");
+    return handleError(400, "The 'query' parameter is required.");
   }
 
   const pageValue = searchParams.get("page") ?? "1";
@@ -15,7 +15,6 @@ export async function GET(request: Request): Promise<Response> {
   if (!Number.isInteger(page) || page < 1 || page > MAX_PAGE) {
     return handleError(
       400,
-      "Invalid request",
       `The 'page' parameter must be a whole number from 1 to ${MAX_PAGE}.`,
     );
   }
@@ -23,7 +22,7 @@ export async function GET(request: Request): Promise<Response> {
   const normalizedQuery = query.toLowerCase();
 
   if (normalizedQuery === "error") {
-    return handleError(503, "Service unavailable", "The mock search service is unavailable.");
+    return handleError(503, "The mock search service is unavailable.");
   }
 
   if (normalizedQuery === "slow") {
@@ -31,8 +30,8 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   const results = searchMovies.filter((movie) =>
-          `${movie.title} ${movie.overview ?? ""}`.toLowerCase().includes(normalizedQuery),
-        );
+    `${movie.title} ${movie.overview ?? ""}`.toLowerCase().includes(normalizedQuery),
+  );
   const totalResults = results.length;
   const totalPages = Math.ceil(totalResults / PAGE_SIZE);
   const start = (page - 1) * PAGE_SIZE;
