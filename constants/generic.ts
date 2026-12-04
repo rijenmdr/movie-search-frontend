@@ -7,7 +7,6 @@ export const MAX_PAGE = 500;
 // Trending changes slowly; search results for a given query/page are stable
 // enough to share across users for a few minutes.
 export const TRENDING_REVALIDATE_SECONDS = 60 * 60;
-export const SEARCH_REVALIDATE_SECONDS = 5 * 60;
 // Movie details and videos rarely change.
 export const MOVIE_REVALIDATE_SECONDS = 60 * 60;
 

@@ -2,7 +2,6 @@ import "server-only";
 
 import {
   MOVIE_REVALIDATE_SECONDS,
-  SEARCH_REVALIDATE_SECONDS,
   TRENDING_REVALIDATE_SECONDS,
 } from "~/constants/generic";
 import type {
@@ -59,10 +58,9 @@ export function searchMovies(
 ): Promise<MovieSearchResponse> {
   const params = new URLSearchParams({ query, page: String(page) });
   return apiFetch<MovieSearchResponse>(`/movies/search?${params}`, {
-    next: { revalidate: SEARCH_REVALIDATE_SECONDS, tags: ["search"] },
+    cache: "no-store",
   });
 }
-
 export function getMovie(id: number): Promise<MovieDetails> {
   return apiFetch<MovieDetails>(`/movies/${id}`, {
     next: { revalidate: MOVIE_REVALIDATE_SECONDS, tags: ["movie"] },
