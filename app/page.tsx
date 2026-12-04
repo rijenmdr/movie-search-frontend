@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { GridSkeleton } from "~/components/GridSkeleton";
 import { SearchBar } from "~/components/SearchBar";
 import { SearchResults } from "~/components/SearchResults";
-import { TrendingGrid } from "~/components/TrendingGrid";
+import { TrendingMovies } from "~/components/TrendingMovies";
 import { parsePage } from "~/lib/parse-page";
 
 // Renders per-request rather than being statically generated at build time,
@@ -56,7 +56,7 @@ export default async function HomePage({
         </h2>
      
         <Suspense key={`${query}:${page}`} fallback={<GridSkeleton count={query ? 12 : 6} />}>
-          {query ? <SearchResults query={query} page={page} /> : <TrendingGrid />}
+          {query ? <SearchResults query={query} page={page} /> : <TrendingMovies />}
         </Suspense>
       </section>
     </main>
