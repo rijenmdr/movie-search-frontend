@@ -1,10 +1,10 @@
 import { redirect } from "next/dist/client/components/navigation";
 import { Pagination } from "~/components/Pagination";
-import { SearchGrid } from "~/components/SearchGrid";
 import { SectionError } from "~/components/SectionError";
+import { MovieGrid } from "~/components/MovieGrid";
 import { searchMovies } from "~/lib/api";
 import { describeError } from "~/lib/describe-error";
-import { searchHref } from "~/lib/search-href";
+import { movieHref, searchHref } from "~/lib/search-href";
 
 interface SearchResultsProps {
   query: string;
@@ -34,10 +34,11 @@ export async function SearchResults({ query, page }: SearchResultsProps) {
         {searchResults.totalPages > 1 &&
           ` Showing page ${searchResults.page} of ${searchResults.totalPages}.`}
       </p>
-      <SearchGrid
+      <MovieGrid
         movies={searchResults.results}
-        query={query}
-        page={searchResults.page}
+        ariaLabel="Movie search results"
+        emptyMessage={`No movies found for “${query}”.`}
+        getMovieHref={(movie) => movieHref(movie.id, query, searchResults.page)}
       />
       <Pagination
         query={query}
