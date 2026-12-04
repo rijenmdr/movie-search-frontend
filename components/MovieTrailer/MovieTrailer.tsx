@@ -1,5 +1,6 @@
 import { SectionError } from "~/components/SectionError";
 import { getMovieVideos } from "~/lib/api";
+import { describeError } from "~/lib/describe-error";
 import { pickTrailer } from "~/lib/pick-trailer";
 import type { MovieVideo } from "~/types/movie";
 
@@ -13,12 +14,7 @@ export async function MovieTrailer({ id }: MovieTrailerProps) {
     videos = await getMovieVideos(id);
   } catch (error) {
     console.error("Failed to load movie videos", error);
-    return (
-      <SectionError
-        title="Couldn't load the trailer"
-        message="We couldn't load the trailer. Please try again."
-      />
-    );
+    return <SectionError {...describeError(error, "the trailer")} />;
   }
 
   const trailer = pickTrailer(videos);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { SectionError } from "~/components/SectionError";
 import { ApiError, getMovie } from "~/lib/api";
+import { describeError } from "~/lib/describe-error";
 import type { MovieDetails as MovieDetailsData } from "~/types/movie";
 
 interface MovieDetailsProps {
@@ -16,12 +17,7 @@ export async function MovieDetails({ id }: MovieDetailsProps) {
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound();
     console.error("Failed to load movie", error);
-    return (
-      <SectionError
-        title="Couldn't load this movie"
-        message="We couldn't load the movie details. Please try again."
-      />
-    );
+    return <SectionError {...describeError(error, "the movie details")} />;
   }
 
   const year = movie.releaseDate?.slice(0, 4) ?? null;
@@ -30,7 +26,7 @@ export async function MovieDetails({ id }: MovieDetailsProps) {
   return (
     <article className="flex flex-col gap-6">
       <div className="flex flex-col gap-6 sm:flex-row">
-        <div className="relative aspect-[2/3] w-full max-w-64 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
+        <div className="relative aspect-2/3 w-full max-w-64 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
           {movie.posterPath ? (
             <Image
               src={`https://image.tmdb.org/t/p/w500${movie.posterPath}`}

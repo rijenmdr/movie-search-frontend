@@ -3,6 +3,7 @@ import { SectionError } from "~/components/SectionError";
 import { getTrendingMovies } from "~/lib/api";
 import { PRIORITY_POSTER_COUNT } from "~/constants/generic";
 import type { Movie } from "~/types/movie";
+import { describeError } from "~/lib/describe-error";
 
 export async function TrendingGrid() {
   let movies: Movie[];
@@ -10,7 +11,7 @@ export async function TrendingGrid() {
     movies = await getTrendingMovies();
   } catch (error) {
     console.error("Failed to load trending movies", error);
-    return <SectionError />;
+    return <SectionError {...describeError(error, "trending movies")} />;
   }
 
   if (movies.length === 0) {

@@ -3,6 +3,7 @@ import { Pagination } from "~/components/Pagination";
 import { SearchGrid } from "~/components/SearchGrid";
 import { SectionError } from "~/components/SectionError";
 import { searchMovies } from "~/lib/api";
+import { describeError } from "~/lib/describe-error";
 import { searchHref } from "~/lib/search-href";
 
 interface SearchResultsProps {
@@ -16,7 +17,7 @@ export async function SearchResults({ query, page }: SearchResultsProps) {
     searchResults = await searchMovies(query, page);
   } catch (error) {
     console.error("Failed to search movies", error);
-    return <SectionError />;
+    return <SectionError {...describeError(error, "the search results")} />;
   }
 
   if (searchResults.totalPages > 0 && page > searchResults.totalPages) {

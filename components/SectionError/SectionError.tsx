@@ -8,11 +8,13 @@ import { Button } from "~/components/Button";
 interface SectionErrorProps {
   title?: string;
   message?: string;
+  retryable?: boolean;
 }
 
 export function SectionError({
   title = "Something went wrong",
   message = "We couldn't load this section. Please try again.",
+  retryable = true,
 }: SectionErrorProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -26,6 +28,7 @@ export function SectionError({
         <p className="font-semibold text-foreground">{title}</p>
         <p className="text-sm text-muted">{message}</p>
       </div>
+       {retryable && (
       <Button
         type="button"
         disabled={isPending}
@@ -33,6 +36,7 @@ export function SectionError({
       >
         {isPending ? "Retrying…" : "Try again"}
       </Button>
+      )}
     </div>
   );
 }

@@ -23,9 +23,23 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
+    public detail?: string,
   ) {
     super(message);
     this.name = "ApiError";
+  }
+}
+
+async function readProblemDetail(response: Response): Promise<string | undefined> {
+  if (!response.headers.get("content-type")?.includes("problem+json")) {
+    return undefined;
+  }
+  try {
+    const body: unknown = await response.json();
+    const detail = (body as { detail?: unknown } | null)?.detail;
+    return typeof detail === "string" ? detail : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -39,6 +53,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(
       `Request to ${path} failed with status ${response.status}`,
       response.status,
+      await readProblemDetail(response),
     );
   }
 
@@ -61,6 +76,7 @@ export function searchMovies(
     cache: "no-store",
   });
 }
+
 export function getMovie(id: number): Promise<MovieDetails> {
   return apiFetch<MovieDetails>(`/movies/${id}`, {
     next: { revalidate: MOVIE_REVALIDATE_SECONDS, tags: ["movie"] },
