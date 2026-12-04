@@ -1,7 +1,9 @@
+import { redirect } from "next/dist/client/components/navigation";
 import { Pagination } from "~/components/Pagination";
 import { SearchGrid } from "~/components/SearchGrid";
 import { SectionError } from "~/components/SectionError";
 import { searchMovies } from "~/lib/api";
+import { searchHref } from "~/lib/search-href";
 
 interface SearchResultsProps {
   query: string;
@@ -15,6 +17,10 @@ export async function SearchResults({ query, page }: SearchResultsProps) {
   } catch (error) {
     console.error("Failed to search movies", error);
     return <SectionError />;
+  }
+
+  if (searchResults.totalPages > 0 && page > searchResults.totalPages) {
+    redirect(searchHref(query, searchResults.totalPages));
   }
 
   return (

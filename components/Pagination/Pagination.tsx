@@ -1,15 +1,12 @@
 import Link from "next/link";
 
+import { searchHref } from "~/lib/search-href";
+
 interface PaginationProps {
   query: string;
   page: number;
   totalPages: number;
   totalResults: number;
-}
-
-function searchPageHref(query: string, page: number): string {
-  const params = new URLSearchParams({ query, page: String(page) });
-  return `/?${params}`;
 }
 
 export function Pagination({
@@ -29,7 +26,7 @@ export function Pagination({
     >
       {page > 1 ? (
         <Link
-          href={searchPageHref(query, page - 1)}
+          href={searchHref(query, page - 1)}
           rel="prev"
           className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border px-3 py-2 text-sm text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
         >
@@ -45,7 +42,7 @@ export function Pagination({
       </p>
       {page < totalPages ? (
         <Link
-          href={searchPageHref(query, page + 1)}
+          href={searchHref(query, page + 1)}
           rel="next"
           className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border px-3 py-2 text-sm text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
         >
