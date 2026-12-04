@@ -3,6 +3,9 @@
 import Form from "next/form";
 import { useState } from "react";
 
+import { Button } from "~/components/Button";
+import { FormField } from "~/components/FormField";
+
 interface SearchBarProps {
   query?: string;
 }
@@ -10,28 +13,36 @@ interface SearchBarProps {
 export function SearchBar({ query = "" }: SearchBarProps) {
   const [value, setValue] = useState(query);
 
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    if (!value.trim()) {
+      event.preventDefault();
+    }
+  }
+
   return (
-    <Form role="search" action="/" className="flex w-full max-w-md items-end gap-2">
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <label htmlFor="movie-search" className="text-sm font-medium text-foreground">
-          Search for a movie
-        </label>
-        <input
-          id="movie-search"
-          type="search"
-          name="query"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder="Search for a movie…"
-          className="min-h-11 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground placeholder:text-muted focus-visible:border-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:text-sm"
-        />
-      </div>
-      <button
+    <Form
+      role="search"
+      action="/"
+      noValidate
+      onSubmit={handleSubmit}
+      className="flex w-full max-w-md items-start gap-2"
+    >
+      <FormField
+        label="Search for a movie"
+        name="query"
+        type="search"
+        value={value}
+        onChange={(event: React.ChangeEvent<HTMLInputElement>) => setValue(event.target.value)}
+        placeholder="Search for a movie…"
+        className="flex-1"
+      />
+      <Button
         type="submit"
-        className="min-h-11 min-w-24 rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+        disabled={!value.trim()}
+        className="mt-6 min-w-24 disabled:opacity-50"
       >
         Search
-      </button>
+      </Button>
     </Form>
   );
 }
