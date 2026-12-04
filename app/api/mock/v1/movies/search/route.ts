@@ -25,12 +25,14 @@ export async function GET(request: Request): Promise<Response> {
     return handleError(503, "The mock search service is unavailable.");
   }
 
-  if (normalizedQuery === "slow") {
+  const isSlow = normalizedQuery === "slow";
+  if (isSlow) {
     await new Promise((resolve) => setTimeout(resolve, 3000));
   }
 
+  const term = isSlow ? "batman" : normalizedQuery;
   const results = searchMovies.filter((movie) =>
-    `${movie.title} ${movie.overview ?? ""}`.toLowerCase().includes(normalizedQuery),
+    `${movie.title} ${movie.overview ?? ""}`.toLowerCase().includes(term),
   );
   const totalResults = results.length;
   const totalPages = Math.ceil(totalResults / PAGE_SIZE);
