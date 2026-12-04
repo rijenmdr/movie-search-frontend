@@ -1,5 +1,8 @@
 export const PAGE_SIZE = 20;
 
+// Highest `page` the API contract accepts for /movies/search (1..500).
+export const MAX_PAGE = 500;
+
 // Data Cache lifetimes (seconds) for API fetches in lib/api.ts.
 // Trending changes slowly; search results for a given query/page are stable
 // enough to share across users for a few minutes.
