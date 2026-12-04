@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { DetailsSkeleton, TrailerSkeleton } from "~/components/DetailsSkeleton";
 import { MovieDetails } from "~/components/MovieDetails";
 import { MovieTrailer } from "~/components/MovieTrailer";
-import { getMovie } from "~/lib/api";
+import { ApiError, getMovie } from "~/lib/api";
 import { parseMovieId } from "~/lib/parse-movie-id";
 import { parsePage } from "~/lib/parse-page";
 import { searchHref } from "~/lib/search-href";
@@ -48,6 +48,12 @@ export default async function MoviePage({
 }) {
   const id = parseMovieId((await params).id);
   if (id === null) notFound();
+
+  try {
+    await getMovie(id);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) notFound();
+  }
 
   // Restore the search (and results page) the user came from.
   const { query, page } = await searchParams;
