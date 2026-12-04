@@ -1,12 +1,14 @@
 import { searchMovies } from "~/mocks/data/search-movies";
 import { handleError } from "~/lib/error-response";
-import { PAGE_SIZE } from "~/constants/generic";
-
-const MAX_PAGE = 500;
+import { MAX_PAGE, PAGE_SIZE } from "~/constants/generic";
 
 export async function GET(request: Request): Promise<Response> {
   const searchParams = new URL(request.url).searchParams;
   const query = searchParams.get("query")?.trim() ?? "";
+
+  if (!query) {
+    return handleError(400, "Invalid request", "The 'query' parameter is required.");
+  }
 
   const pageValue = searchParams.get("page") ?? "1";
   const page = /^\d+$/.test(pageValue) ? Number(pageValue) : NaN;
