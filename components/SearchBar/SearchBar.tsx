@@ -1,10 +1,11 @@
 "use client";
 
 import Form from "next/form";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-
 import { Button } from "~/components/Button";
+import { ClearButton } from "~/components/ClearButton";
+
 import { FormField } from "~/components/FormField";
 
 interface SearchBarProps {
@@ -13,6 +14,18 @@ interface SearchBarProps {
 
 export function SearchBar({ query = "" }: SearchBarProps) {
   const [value, setValue] = useState(query);
+  const router = useRouter();
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setValue(event.target.value);
+  }
+
+  function handleClear() {
+    setValue("");
+    if (query) {
+      router.push("/");
+    }
+  }
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     if (!value.trim()) {
@@ -34,11 +47,12 @@ export function SearchBar({ query = "" }: SearchBarProps) {
           name="query"
           type="search"
           value={value}
-          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-            setValue(event.target.value)
-          }
+          onChange={handleChange}
           placeholder="Search for a movie…"
           className="flex-1"
+          endAdornment={
+            value ? <ClearButton onClick={handleClear} /> : null
+          }
         />
         <Button
           type="submit"
@@ -48,11 +62,6 @@ export function SearchBar({ query = "" }: SearchBarProps) {
           Search
         </Button>
       </Form>
-      {query && (
-        <Link href="/" className="w-fit text-sm text-foreground underline">
-          Clear Search
-        </Link>
-      )}
     </div>
   );
 }
