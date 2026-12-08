@@ -1,37 +1,67 @@
 "use client";
 
+import Form from "next/form";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "~/components/Button";
+import { ClearButton } from "~/components/ClearButton";
 
-export function SearchBar() {
-  const [query, setQuery] = useState("");
+import { FormField } from "~/components/FormField";
 
-  // TODO(candidate): wire this up to lib/api.ts's searchMovies() and render results
-  // (with pagination) instead of just logging. See lib/api.ts and app/page.tsx.
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    console.log("TODO: search for", query);
+interface SearchBarProps {
+  query?: string;
+}
+
+export function SearchBar({ query = "" }: SearchBarProps) {
+  const [value, setValue] = useState(query);
+  const router = useRouter();
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setValue(event.target.value);
+  }
+
+  function handleClear() {
+    setValue("");
+    if (query) {
+      router.push("/");
+    }
+  }
+
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    if (!value.trim()) {
+      event.preventDefault();
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-md gap-2">
-      <label htmlFor="movie-search" className="sr-only">
-        Search for a movie
-      </label>
-      <input
-        id="movie-search"
-        type="search"
-        name="query"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search for a movie…"
-        className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-brand-500 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-500"
+    <div className="flex items-center gap-4">
+      <Form
+        role="search"
+        action="/"
+        noValidate
+        onSubmit={handleSubmit}
+        className="flex w-full max-w-md items-start gap-2"
       >
-        Search
-      </button>
-    </form>
+        <FormField
+          label="Search for a movie"
+          name="query"
+          type="search"
+          value={value}
+          onChange={handleChange}
+          placeholder="Search for a movie…"
+          className="flex-1"
+          endAdornment={
+            value ? <ClearButton onClick={handleClear} /> : null
+          }
+        />
+        <Button
+          type="submit"
+          disabled={!value.trim()}
+          className="mt-6 min-w-24 disabled:opacity-50"
+        >
+          Search
+        </Button>
+      </Form>
+    </div>
   );
 }
